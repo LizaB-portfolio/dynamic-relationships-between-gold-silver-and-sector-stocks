@@ -27,3 +27,7 @@ desktop.ini
 .RData
 .Ruserdata
 .Rproj.user/
+
+# R renv
+renv/library/
+renv/staging/
