@@ -12,7 +12,7 @@
 "period4_d","levels4_d","VECM",225,5,"Gold | Silver | Cons_staples | Health | Utilities",1,1,2,2,"Case II: restricted constant"
 "period5_d","period5_d","VAR",255,5,"Gold | Silver | Cons_staples | Health | Utilities",NA,NA,NA,1,"Unrestricted intercept"
 "period6_d","levels6_d","VECM",191,5,"Gold | Silver | Cons_staples | Health | Utilities",1,1,2,2,"Case II: restricted constant"
-"period7_d","period7_d","VAR",783,5,"Gold | Silver | Cons_staples | Health | Utilities",NA,NA,NA,1,"Unrestricted intercept"
+"period7_d","period7_d","VAR",784,5,"Gold | Silver | Cons_staples | Health | Utilities",NA,NA,NA,1,"Unrestricted intercept"
 "period1_m","period1_m","VAR",714,6,"Gold | Silver | Inf_tech | Real_estate | Telecom | Energy",NA,NA,NA,1,"Unrestricted intercept"
 "period2_m","period2_m","VAR",281,6,"Gold | Silver | Inf_tech | Real_estate | Telecom | Energy",NA,NA,NA,1,"Unrestricted intercept"
 "period3_m","period3_m","VAR",649,6,"Gold | Silver | Inf_tech | Real_estate | Telecom | Energy",NA,NA,NA,1,"Unrestricted intercept"

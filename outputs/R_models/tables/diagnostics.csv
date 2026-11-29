@@ -169,18 +169,18 @@
 "period6_d","Jarque-Bera (univariate residual)","Health",4.86726281635281,2,0.0877177146830697
 "period6_d","ARCH-LM(5)","Utilities",6.3929555454921,5,0.269837627125162
 "period6_d","Jarque-Bera (univariate residual)","Utilities",1.64252466088388,2,0.439876034982423
-"period7_d","Portmanteau asymptotic (h=16, level VAR p=1)",NA,417.299648420392,375,0.0649926192630873
-"period7_d","Portmanteau adjusted (h=16, level VAR p=1)",NA,422.004777761299,375,0.0471059869834868
-"period7_d","ARCH-LM(5)","Gold",95.4159196117958,5,4.88121805075988e-19
-"period7_d","Jarque-Bera (univariate residual)","Gold",1027.13114955456,2,9.1475497211266e-224
-"period7_d","ARCH-LM(5)","Silver",167.206549821695,5,2.8775724296107e-34
-"period7_d","Jarque-Bera (univariate residual)","Silver",4538.90623883981,2,0
-"period7_d","ARCH-LM(5)","Cons_staples",59.2465114019767,5,1.73938688798985e-11
-"period7_d","Jarque-Bera (univariate residual)","Cons_staples",219.428870413131,2,2.24711968727274e-48
-"period7_d","ARCH-LM(5)","Health",65.1860362879519,5,1.02544491820291e-12
-"period7_d","Jarque-Bera (univariate residual)","Health",244.052461687892,2,1.01083738837047e-53
-"period7_d","ARCH-LM(5)","Utilities",8.4830594125051,5,0.131546306641708
-"period7_d","Jarque-Bera (univariate residual)","Utilities",149.001794668632,2,4.41236459228368e-33
+"period7_d","Portmanteau asymptotic (h=16, level VAR p=1)",NA,425.419880036341,375,0.0368422099048936
+"period7_d","Portmanteau adjusted (h=16, level VAR p=1)",NA,430.178170339868,375,0.025721697481636
+"period7_d","ARCH-LM(5)","Gold",93.4687505522528,5,1.25371942264302e-18
+"period7_d","Jarque-Bera (univariate residual)","Gold",1040.07840538639,2,1.41202991267281e-226
+"period7_d","ARCH-LM(5)","Silver",155.016610022203,5,1.14112795934696e-31
+"period7_d","Jarque-Bera (univariate residual)","Silver",4552.46815171724,2,0
+"period7_d","ARCH-LM(5)","Cons_staples",61.5008349566278,5,5.94855176649886e-12
+"period7_d","Jarque-Bera (univariate residual)","Cons_staples",210.934855576264,2,1.57064519880444e-46
+"period7_d","ARCH-LM(5)","Health",65.2293526673951,5,1.00444459411858e-12
+"period7_d","Jarque-Bera (univariate residual)","Health",238.445485668843,2,1.668094573831e-52
+"period7_d","ARCH-LM(5)","Utilities",8.44995343896665,5,0.133119473103996
+"period7_d","Jarque-Bera (univariate residual)","Utilities",148.303055744532,2,6.25749657222799e-33
 "period1_m","Portmanteau asymptotic (h=16, level VAR p=1)",NA,615.082608698447,540,0.0136674646372049
 "period1_m","Portmanteau adjusted (h=16, level VAR p=1)",NA,622.412943507187,540,0.00796555781439323
 "period1_m","ARCH-LM(5)","Gold",0.313699583609893,5,0.997377463893834

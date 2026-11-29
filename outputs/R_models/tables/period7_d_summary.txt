@@ -3,10 +3,10 @@ VAR Estimation Results:
 ========================= 
 Endogenous variables: Gold, Silver, Cons_staples, Health, Utilities 
 Deterministic variables: const 
-Sample size: 782 
-Log Likelihood: -5717.266 
+Sample size: 783 
+Log Likelihood: -5722.008 
 Roots of the characteristic polynomial:
-0.1187 0.1187 0.06571 0.05749 0.009645
+0.09876 0.0866 0.0866 0.04999 0.04999
 Call:
 vars::VAR(y = as.data.frame(y), p = 1, type = "const")
 
@@ -16,57 +16,57 @@ Estimation results for equation Gold:
 Gold = Gold.l1 + Silver.l1 + Cons_staples.l1 + Health.l1 + Utilities.l1 + const 
 
                 Estimate Std. Error t value Pr(>|t|)   
-Gold.l1         -0.02437    0.04564  -0.534  0.59357   
-Silver.l1       -0.03033    0.02142  -1.416  0.15709   
-Cons_staples.l1  0.09424    0.07030   1.341  0.18045   
-Health.l1       -0.04355    0.05846  -0.745  0.45652   
-Utilities.l1     0.07462    0.04799   1.555  0.12036   
-const            0.11778    0.04345   2.711  0.00686 **
+Gold.l1         -0.02986    0.04553  -0.656   0.5120   
+Silver.l1       -0.02173    0.02142  -1.015   0.3106   
+Cons_staples.l1  0.11072    0.07002   1.581   0.1142   
+Health.l1       -0.03045    0.05830  -0.522   0.6016   
+Utilities.l1     0.07169    0.04787   1.497   0.1347   
+const            0.11652    0.04332   2.690   0.0073 **
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
 
-Residual standard error: 1.209 on 776 degrees of freedom
-Multiple R-Squared: 0.0145,	Adjusted R-squared: 0.008146 
-F-statistic: 2.283 on 5 and 776 DF,  p-value: 0.04481 
+Residual standard error: 1.206 on 777 degrees of freedom
+Multiple R-Squared: 0.01469,	Adjusted R-squared: 0.008353 
+F-statistic: 2.317 on 5 and 777 DF,  p-value: 0.04193 
 
 
 Estimation results for equation Silver: 
 ======================================= 
 Silver = Gold.l1 + Silver.l1 + Cons_staples.l1 + Health.l1 + Utilities.l1 + const 
 
-                Estimate Std. Error t value Pr(>|t|)    
-Gold.l1          0.48589    0.09500   5.115 3.97e-07 ***
-Silver.l1       -0.14792    0.04458  -3.319 0.000947 ***
-Cons_staples.l1 -0.05748    0.14631  -0.393 0.694499    
-Health.l1        0.05889    0.12168   0.484 0.628568    
-Utilities.l1     0.18758    0.09987   1.878 0.060727 .  
-const            0.10662    0.09043   1.179 0.238752    
+                 Estimate Std. Error t value Pr(>|t|)    
+Gold.l1          0.469861   0.094467   4.974 8.08e-07 ***
+Silver.l1       -0.122505   0.044438  -2.757  0.00597 ** 
+Cons_staples.l1 -0.009195   0.145277  -0.063  0.94955    
+Health.l1        0.097582   0.120975   0.807  0.42013    
+Utilities.l1     0.178910   0.099336   1.801  0.07208 .  
+const            0.103186   0.089882   1.148  0.25131    
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
 
-Residual standard error: 2.516 on 776 degrees of freedom
-Multiple R-Squared: 0.04348,	Adjusted R-squared: 0.03732 
-F-statistic: 7.055 on 5 and 776 DF,  p-value: 1.839e-06 
+Residual standard error: 2.503 on 777 degrees of freedom
+Multiple R-Squared: 0.04506,	Adjusted R-squared: 0.03892 
+F-statistic: 7.333 on 5 and 777 DF,  p-value: 9.958e-07 
 
 
 Estimation results for equation Cons_staples: 
 ============================================= 
 Cons_staples = Gold.l1 + Silver.l1 + Cons_staples.l1 + Health.l1 + Utilities.l1 + const 
 
-                Estimate Std. Error t value Pr(>|t|)
-Gold.l1          0.04177    0.03000   1.392    0.164
-Silver.l1       -0.01226    0.01408  -0.871    0.384
-Cons_staples.l1  0.00871    0.04620   0.189    0.851
-Health.l1       -0.06285    0.03843  -1.636    0.102
-Utilities.l1     0.03182    0.03154   1.009    0.313
-const            0.02024    0.02856   0.709    0.479
+                 Estimate Std. Error t value Pr(>|t|)
+Gold.l1          0.043774   0.030095   1.455    0.146
+Silver.l1       -0.014476   0.014157  -1.023    0.307
+Cons_staples.l1  0.006863   0.046282   0.148    0.882
+Health.l1       -0.063458   0.038540  -1.647    0.100
+Utilities.l1     0.031950   0.031646   1.010    0.313
+const            0.020358   0.028634   0.711    0.477
 
 
-Residual standard error: 0.7947 on 776 degrees of freedom
-Multiple R-Squared: 0.006794,	Adjusted R-squared: 0.0003947 
-F-statistic: 1.062 on 5 and 776 DF,  p-value: 0.3803 
+Residual standard error: 0.7974 on 777 degrees of freedom
+Multiple R-Squared: 0.007084,	Adjusted R-squared: 0.0006946 
+F-statistic: 1.109 on 5 and 777 DF,  p-value: 0.3542 
 
 
 Estimation results for equation Health: 
@@ -74,19 +74,19 @@ Estimation results for equation Health:
 Health = Gold.l1 + Silver.l1 + Cons_staples.l1 + Health.l1 + Utilities.l1 + const 
 
                  Estimate Std. Error t value Pr(>|t|)  
-Gold.l1          0.011370   0.033837   0.336   0.7369  
-Silver.l1        0.004006   0.015876   0.252   0.8009  
-Cons_staples.l1 -0.107283   0.052110  -2.059   0.0398 *
-Health.l1       -0.012664   0.043339  -0.292   0.7702  
-Utilities.l1     0.058447   0.035572   1.643   0.1008  
-const            0.010433   0.032208   0.324   0.7461  
+Gold.l1          0.012589   0.033905   0.371   0.7105  
+Silver.l1        0.002827   0.015949   0.177   0.8594  
+Cons_staples.l1 -0.107363   0.052142  -2.059   0.0398 *
+Health.l1       -0.012045   0.043419  -0.277   0.7815  
+Utilities.l1     0.058307   0.035653   1.635   0.1024  
+const            0.010451   0.032260   0.324   0.7461  
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
 
-Residual standard error: 0.8963 on 776 degrees of freedom
-Multiple R-Squared: 0.008698,	Adjusted R-squared: 0.002311 
-F-statistic: 1.362 on 5 and 776 DF,  p-value: 0.2365 
+Residual standard error: 0.8983 on 777 degrees of freedom
+Multiple R-Squared: 0.008561,	Adjusted R-squared: 0.002182 
+F-statistic: 1.342 on 5 and 777 DF,  p-value: 0.2444 
 
 
 Estimation results for equation Utilities: 
@@ -94,34 +94,34 @@ Estimation results for equation Utilities:
 Utilities = Gold.l1 + Silver.l1 + Cons_staples.l1 + Health.l1 + Utilities.l1 + const 
 
                  Estimate Std. Error t value Pr(>|t|)
-Gold.l1          0.061952   0.040622   1.525    0.128
-Silver.l1       -0.010374   0.019060  -0.544    0.586
-Cons_staples.l1  0.020358   0.062561   0.325    0.745
-Health.l1       -0.056018   0.052031  -1.077    0.282
-Utilities.l1     0.004237   0.042706   0.099    0.921
-const            0.025993   0.038667   0.672    0.502
+Gold.l1          0.063027   0.040624   1.551    0.121
+Silver.l1       -0.011492   0.019110  -0.601    0.548
+Cons_staples.l1  0.019645   0.062474   0.314    0.753
+Health.l1       -0.056067   0.052023  -1.078    0.281
+Utilities.l1     0.004242   0.042717   0.099    0.921
+const            0.026019   0.038652   0.673    0.501
 
 
-Residual standard error: 1.076 on 776 degrees of freedom
-Multiple R-Squared: 0.004707,	Adjusted R-squared: -0.001706 
-F-statistic: 0.734 on 5 and 776 DF,  p-value: 0.598 
+Residual standard error: 1.076 on 777 degrees of freedom
+Multiple R-Squared: 0.00475,	Adjusted R-squared: -0.001654 
+F-statistic: 0.7417 on 5 and 777 DF,  p-value: 0.5924 
 
 
 
 Covariance matrix of residuals:
                 Gold    Silver Cons_staples  Health Utilities
-Gold         1.46187  1.909272     0.091470 0.10337    0.2389
-Silver       1.90927  6.332656    -0.003471 0.05235    0.2685
-Cons_staples 0.09147 -0.003471     0.631545 0.38907    0.4307
-Health       0.10337  0.052352     0.389074 0.80334    0.3911
-Utilities    0.23887  0.268531     0.430674 0.39106    1.1579
+Gold         1.45505  1.889286     0.090473 0.10139    0.2376
+Silver       1.88929  6.264328    -0.004444 0.04803    0.2662
+Cons_staples 0.09047 -0.004444     0.635769 0.39354    0.4334
+Health       0.10139  0.048032     0.393538 0.80696    0.3937
+Utilities    0.23759  0.266217     0.433370 0.39368    1.1584
 
 Correlation matrix of residuals:
                 Gold    Silver Cons_staples  Health Utilities
-Gold         1.00000  0.627510     0.095197 0.09538   0.18361
-Silver       0.62751  1.000000    -0.001736 0.02321   0.09917
-Cons_staples 0.09520 -0.001736     1.000000 0.54624   0.50364
-Health       0.09538  0.023211     0.546238 1.00000   0.40548
-Utilities    0.18361  0.099169     0.503637 0.40548   1.00000
+Gold         1.00000  0.625781     0.094066 0.09357   0.18300
+Silver       0.62578  1.000000    -0.002227 0.02136   0.09882
+Cons_staples 0.09407 -0.002227     1.000000 0.54943   0.50498
+Health       0.09357  0.021363     0.549429 1.00000   0.40717
+Utilities    0.18300  0.098824     0.504978 0.40717   1.00000
 
 
