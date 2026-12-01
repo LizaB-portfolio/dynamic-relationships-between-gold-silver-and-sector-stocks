@@ -589,7 +589,7 @@ for (asset in EXPECTED_ASSETS) {
     mean = mean_result,
     second_moment = second_moment_result
   )
-
+}
 
 # ------------------------------------------------------------
 # 7. Объединение результатов всех активов
