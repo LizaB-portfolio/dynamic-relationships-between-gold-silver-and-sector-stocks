@@ -76,9 +76,9 @@ MEAN_FIGURES_DIR <- file.path(
   "mean_breaks"
 )
 
-VARIANCE_FIGURES_DIR <- file.path(
+SECOND_MOMENT_FIGURES_DIR <- file.path(
   FIGURES_DIR,
-  "variance_breaks"
+  "second_moment_breaks"
 )
 
 BIC_FIGURES_DIR <- file.path(
@@ -92,7 +92,7 @@ output_dirs <- c(
   TABLES_DIR,
   FIGURES_DIR,
   MEAN_FIGURES_DIR,
-  VARIANCE_FIGURES_DIR,
+  SECOND_MOMENT_FIGURES_DIR,
   BIC_FIGURES_DIR
 )
 
@@ -250,9 +250,9 @@ run_bai_perron <- function(
     # Структурные сдвиги среднего
     formula <- Return ~ 1
     
-  } else if (model_type == "variance") {
+  } else if (model_type == "second_moment") {
     
-    # Структурные сдвиги второго момента доходности
+    # Структурные сдвиги безусловного второго момента доходности
     formula <- I(Return^2) ~ 1
     
   } else {
@@ -512,7 +512,7 @@ run_bai_perron <- function(
     
   } else {
     
-    plot_dir <- VARIANCE_FIGURES_DIR
+    plot_dir <- SECOND_MOMENT_FIGURES_DIR
   }
   
   ggsave(
@@ -579,17 +579,16 @@ for (asset in EXPECTED_ASSETS) {
   )
   
   # Модель структурных сдвигов второго момента
-  variance_result <- run_bai_perron(
+  second_moment_result <- run_bai_perron(
     data = dataBP,
     asset = asset,
-    model_type = "variance"
+    model_type = "second_moment"
   )
   
   all_results[[asset]] <- list(
     mean = mean_result,
-    variance = variance_result
+    second_moment = second_moment_result
   )
-}
 
 
 # ------------------------------------------------------------

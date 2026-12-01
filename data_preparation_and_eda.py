@@ -181,7 +181,7 @@ for group_name, df in RETURNS.items():
 def descriptive_stats(returns: pd.DataFrame) -> pd.DataFrame:
     out = returns.describe().T
     out['skew'] = returns.skew()
-    out['kurtosis'] = returns.kurtosis()
+    out['excess_kurtosis'] = returns.kurtosis()
     out['jarque_bera_p'] = returns.apply(lambda s: stats.jarque_bera(s)[1])
     return out.T
 
