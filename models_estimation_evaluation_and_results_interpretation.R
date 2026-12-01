@@ -19,15 +19,19 @@ MODELS_DIR <- file.path(OUTPUT_DIR, "model_objects")
 
 HORIZON <- 20L
 
+# Bootstrap settings for IRF
 BOOT_RUNS <- 500L
 BOOT_SEED <- 20261117L
-BOOT_CI   <- 0.95
+BOOT_CI <- 0.95
+
 # Bootstrap settings for GFEVD
 GFEVD_BOOT_RUNS <- 500L
 GFEVD_BOOT_CI <- 0.95
 
-# NULL: automatic rule based on sample size.
-# Otherwise, use the specified fixed block length.
+# Block length:
+# NULL -> automatic initial rule based on sample size.
+# Otherwise, use a fixed block length.
+IRF_BLOCK_LENGTH <- NULL
 GFEVD_BLOCK_LENGTH <- NULL
 
 PORTMANTEAU_LAGS <- 16L
@@ -1059,78 +1063,181 @@ bootstrap_gfevd <- function(
 }
 
 
-# --------------------------- 5. WILD RESIDUAL BOOTSTRAP -------
 
-# A common Rademacher multiplier is applied to the residual
-# vector at each time point. This retains contemporaneous
-# cross-equation dependence.
+# --------------------------- 5. IRF BLOCK BOOTSTRAP ------------
+
+# Circular moving block residual bootstrap.
 #
-# Bootstrap confidence intervals are calculated for IRFs.
-# FEVD confidence intervals are not calculated in this script.
+# Entire multivariate residual vectors are resampled together.
+# This preserves contemporaneous cross-equation dependence.
+#
+# Consecutive residual vectors within each block retain their
+# original temporal ordering and local dependence structure.
+#
+# The same bootstrap procedure is used for OIRF and GIRF.
+#
+# In every replication:
+# 1. Resample residual blocks.
+# 2. Generate a bootstrap sample recursively.
+# 3. Re-estimate the original VAR or VECM specification.
+# 4. Recalculate OIRF and GIRF.
+#
+# For VECM models, simulation is performed using the equivalent
+# VAR representation in levels, while re-estimation retains the
+# original VECM rank and deterministic specification.
 
-bootstrap_model <- function(
+
+bootstrap_irf <- function(
     model_type,
     y,
-    fitted_model,
     point_parameters,
     runs = BOOT_RUNS,
+    confidence_level = BOOT_CI,
+    block_length = IRF_BLOCK_LENGTH,
     seed = BOOT_SEED
 ) {
   
   set.seed(seed)
   
+  y <- as.matrix(y)
+  
   n <- nrow(y)
   k <- ncol(y)
   p <- point_parameters$p
+  
+  # ----------------------------------------------------------
+  # 1. Input validation
+  # ----------------------------------------------------------
+  
+  if (
+    n <= p ||
+    k < 2L
+  ) {
+    stop("Insufficient observations or variables.")
+  }
+  
+  if (!model_type %in% c("VAR", "VECM")) {
+    stop("Unknown model type: ", model_type)
+  }
+  
+  if (
+    runs < 1L ||
+    confidence_level <= 0 ||
+    confidence_level >= 1
+  ) {
+    stop("Invalid bootstrap settings.")
+  }
+  
+  E <- as.matrix(point_parameters$residuals)
+  
+  n_required <- n - p
+  
+  if (nrow(E) < n_required) {
+    stop(
+      "Insufficient residual observations: ",
+      nrow(E),
+      " available; ",
+      n_required,
+      " required."
+    )
+  }
+  
+  # Keep the residual alignment used in the GFEVD bootstrap.
+  E <- E[
+    seq_len(n_required),
+    ,
+    drop = FALSE
+  ]
+  
+  if (
+    ncol(E) != k ||
+    any(!is.finite(E))
+  ) {
+    stop("Residual dimensions do not match the model.")
+  }
+  
+  if (
+    length(point_parameters$intercept) != k ||
+    any(!is.finite(point_parameters$intercept))
+  ) {
+    stop("Invalid model intercept.")
+  }
+  
+  # ----------------------------------------------------------
+  # 2. Determine block length
+  # ----------------------------------------------------------
+  
+  if (is.null(block_length)) {
+    
+    block_length <- ceiling(
+      n_required^(1 / 3)
+    )
+    
+  }
+  
+  block_length <- as.integer(block_length)
+  
+  if (
+    length(block_length) != 1L ||
+    is.na(block_length) ||
+    block_length < 1L ||
+    block_length > n_required
+  ) {
+    stop("Invalid bootstrap block length.")
+  }
+  
+  # ----------------------------------------------------------
+  # 3. Initialize bootstrap storage
+  # ----------------------------------------------------------
   
   boot_oirf <- vector("list", runs)
   boot_girf <- vector("list", runs)
   
   success <- 0L
+  failed <- 0L
   
-  E <- point_parameters$residuals
+  failure_messages <- character(0)
   
-  # Center residuals before applying wild multipliers.
-  E <- sweep(
-    E,
-    2L,
-    colMeans(E),
-    FUN = "-"
-  )
+  # ----------------------------------------------------------
+  # 4. Bootstrap replications
+  # ----------------------------------------------------------
   
   for (b in seq_len(runs)) {
     
     tryCatch({
       
-      multiplier <- sample(
-        c(-1, 1),
-        nrow(E),
-        replace = TRUE
+      # 4.1. Resample multivariate residual blocks.
+      
+      E_star <- sample_residual_blocks(
+        residuals = E,
+        sample_size = n_required,
+        block_length = block_length
       )
       
-      E_star <- sweep(
-        E,
-        1L,
-        multiplier,
-        FUN = "*"
-      )
+      # 4.2. Initialize the bootstrap time series.
       
       y_star <- matrix(
         NA_real_,
         nrow = n,
         ncol = k,
-        dimnames = list(NULL, colnames(y))
+        dimnames = list(
+          NULL,
+          colnames(y)
+        )
       )
       
       # Retain the initial p observations.
+      
       y_star[seq_len(p), ] <- y[
         seq_len(p),
         ,
         drop = FALSE
       ]
       
-      # Recursive simulation from the estimated level VAR.
-      for (tt in (p + 1L):n) {
+      # 4.3. Recursive simulation using the original
+      #      estimated VAR representation.
+      
+      for (tt in seq.int(p + 1L, n)) {
         
         pred <- point_parameters$intercept
         
@@ -1138,25 +1245,34 @@ bootstrap_model <- function(
           
           pred <- pred +
             as.vector(
-              y_star[tt - i, , drop = FALSE] %*%
+              y_star[
+                tt - i,
+                ,
+                drop = FALSE
+              ] %*%
                 t(point_parameters$A_list[[i]])
             )
+          
         }
         
         residual_index <- tt - p
         
-        if (residual_index > nrow(E_star)) {
-          stop("Bootstrap residual index exceeds available residuals.")
-        }
+        y_star[tt, ] <- pred +
+          E_star[residual_index, ]
         
-        y_star[tt, ] <- pred + E_star[residual_index, ]
       }
+      
+      if (any(!is.finite(y_star))) {
+        stop("Non-finite bootstrap observations.")
+      }
+      
+      # 4.4. Re-estimate the original model specification.
       
       if (model_type == "VAR") {
         
         boot_fit <- fit_var1(y_star)
         
-        boot_par <- extract_var_parameters(
+        boot_parameters <- extract_var_parameters(
           boot_fit,
           y_star
         )
@@ -1165,17 +1281,27 @@ bootstrap_model <- function(
         
         boot_fit <- fit_vecm(y_star)
         
-        boot_par <- extract_vecm_parameters(
+        boot_parameters <- extract_vecm_parameters(
           boot_fit
         )
+        
       }
       
+      # 4.5. Recalculate both impulse response functions.
+      
       irf_b <- calc_irfs(
-        boot_par$A_list,
-        boot_par$Sigma,
-        colnames(y),
-        HORIZON
+        A_list = boot_parameters$A_list,
+        Sigma = boot_parameters$Sigma,
+        variable_names = colnames(y),
+        horizon = HORIZON
       )
+      
+      if (
+        any(!is.finite(irf_b$oirf)) ||
+        any(!is.finite(irf_b$girf))
+      ) {
+        stop("Non-finite bootstrap IRF estimates.")
+      }
       
       success <- success + 1L
       
@@ -1183,77 +1309,168 @@ bootstrap_model <- function(
       boot_girf[[success]] <- irf_b$girf
       
     }, error = function(e) {
-      NULL
+      
+      failed <<- failed + 1L
+      
+      if (length(failure_messages) < 10L) {
+        
+        failure_messages <<- c(
+          failure_messages,
+          conditionMessage(e)
+        )
+        
+      }
+      
     })
+    
   }
   
+  # ----------------------------------------------------------
+  # 5. Validate bootstrap results
+  # ----------------------------------------------------------
+  
   if (success == 0L) {
-    stop("All bootstrap replications failed.")
+    stop("All IRF bootstrap replications failed.")
   }
   
   if (success < max(50L, floor(runs * 0.5))) {
-    warning(
-      "Too few successful bootstrap replications: ",
-      success, " / ", runs
+    
+    stop(
+      "Too few successful IRF bootstrap replications: ",
+      success,
+      " / ",
+      runs,
+      ". Check model convergence and residual dimensions."
     )
+    
   }
   
-  boot_oirf <- boot_oirf[seq_len(success)]
-  boot_girf <- boot_girf[seq_len(success)]
+  if (success < runs) {
+    
+    warning(
+      "Some IRF bootstrap replications failed: ",
+      failed,
+      " / ",
+      runs
+    )
+    
+  }
+  
+  boot_oirf <- boot_oirf[
+    seq_len(success)
+  ]
+  
+  boot_girf <- boot_girf[
+    seq_len(success)
+  ]
+  
+  # ----------------------------------------------------------
+  # 6. Construct bootstrap arrays
+  # ----------------------------------------------------------
+  
+  first_oirf <- boot_oirf[[1L]]
+  first_girf <- boot_girf[[1L]]
   
   arr_oirf <- array(
-    unlist(boot_oirf),
+    unlist(
+      boot_oirf,
+      use.names = FALSE
+    ),
     dim = c(
-      dim(boot_oirf[[1L]]),
+      dim(first_oirf),
       success
+    ),
+    dimnames = c(
+      dimnames(first_oirf),
+      list(
+        replication = as.character(
+          seq_len(success)
+        )
+      )
     )
   )
   
   arr_girf <- array(
-    unlist(boot_girf),
+    unlist(
+      boot_girf,
+      use.names = FALSE
+    ),
     dim = c(
-      dim(boot_girf[[1L]]),
+      dim(first_girf),
       success
+    ),
+    dimnames = c(
+      dimnames(first_girf),
+      list(
+        replication = as.character(
+          seq_len(success)
+        )
+      )
     )
   )
   
-  alpha_ci <- (1 - BOOT_CI) / 2
+  # ----------------------------------------------------------
+  # 7. Calculate percentile confidence intervals
+  # ----------------------------------------------------------
+  
+  alpha_ci <- (1 - confidence_level) / 2
+  
+  oirf_lower <- apply(
+    arr_oirf,
+    MARGIN = 1:3,
+    FUN = quantile,
+    probs = alpha_ci,
+    na.rm = TRUE,
+    names = FALSE
+  )
+  
+  oirf_upper <- apply(
+    arr_oirf,
+    MARGIN = 1:3,
+    FUN = quantile,
+    probs = 1 - alpha_ci,
+    na.rm = TRUE,
+    names = FALSE
+  )
+  
+  girf_lower <- apply(
+    arr_girf,
+    MARGIN = 1:3,
+    FUN = quantile,
+    probs = alpha_ci,
+    na.rm = TRUE,
+    names = FALSE
+  )
+  
+  girf_upper <- apply(
+    arr_girf,
+    MARGIN = 1:3,
+    FUN = quantile,
+    probs = 1 - alpha_ci,
+    na.rm = TRUE,
+    names = FALSE
+  )
+  
+  # ----------------------------------------------------------
+  # 8. Return estimates and bootstrap metadata
+  # ----------------------------------------------------------
   
   list(
-    oirf_lower = apply(
-      arr_oirf,
-      1:3,
-      quantile,
-      probs = alpha_ci,
-      na.rm = TRUE
-    ),
+    oirf_lower = oirf_lower,
+    oirf_upper = oirf_upper,
     
-    oirf_upper = apply(
-      arr_oirf,
-      1:3,
-      quantile,
-      probs = 1 - alpha_ci,
-      na.rm = TRUE
-    ),
+    girf_lower = girf_lower,
+    girf_upper = girf_upper,
     
-    girf_lower = apply(
-      arr_girf,
-      1:3,
-      quantile,
-      probs = alpha_ci,
-      na.rm = TRUE
-    ),
+    successful_runs = success,
+    failed_runs = failed,
     
-    girf_upper = apply(
-      arr_girf,
-      1:3,
-      quantile,
-      probs = 1 - alpha_ci,
-      na.rm = TRUE
-    ),
+    block_length = block_length,
+    confidence_level = confidence_level,
     
-    successful_runs = success
+    failure_messages = failure_messages
   )
+  
 }
 
 
@@ -1884,6 +2101,7 @@ root_rows <- list()
 irf_rows <- list()
 fevd_rows <- list()
 gfevd_bootstrap_rows <- list()
+irf_bootstrap_rows <- list()
 
 for (dataset in ALL_DATASETS) {
   
@@ -2109,13 +2327,28 @@ for (dataset in ALL_DATASETS) {
     HORIZON
   )
   
-  boot <- bootstrap_model(
-    model_type,
-    y,
-    fitted_model,
-    parameters,
+  boot <- bootstrap_irf(
+    model_type = model_type,
+    y = y,
+    point_parameters = parameters,
     runs = BOOT_RUNS,
-    seed = BOOT_SEED + match(model_id, ALL_DATASETS)
+    confidence_level = BOOT_CI,
+    block_length = IRF_BLOCK_LENGTH,
+    seed = BOOT_SEED +
+      match(model_id, ALL_DATASETS)
+  )
+  
+  # Store IRF bootstrap metadata.
+  
+  irf_bootstrap_rows[[model_id]] <- data.frame(
+    model = model_id,
+    requested_runs = BOOT_RUNS,
+    successful_runs = boot$successful_runs,
+    failed_runs = boot$failed_runs,
+    block_length = boot$block_length,
+    confidence_level = boot$confidence_level,
+    bootstrap_method = "Circular moving block residual bootstrap",
+    stringsAsFactors = FALSE
   )
   
   oirf_df <- array_to_long(
@@ -2370,6 +2603,21 @@ write.csv(
   fileEncoding = "UTF-8"
 )
 
+irf_bootstrap_table <- do.call(
+  rbind,
+  irf_bootstrap_rows
+)
+
+write.csv(
+  irf_bootstrap_table,
+  file.path(
+    TABLES_DIR,
+    "irf_bootstrap_summary.csv"
+  ),
+  row.names = FALSE,
+  fileEncoding = "UTF-8"
+)
+
 # --------------------------- 10. REPRODUCIBILITY --------------
 
 writeLines(
@@ -2459,8 +2707,11 @@ writeLines(
     "Bootstrap:",
     paste0("IRF bootstrap replications: ", BOOT_RUNS),
     paste0("IRF confidence level: ", BOOT_CI),
-    "IRF confidence intervals use a common-vector",
-    "Rademacher wild residual bootstrap.",
+    "IRF confidence intervals use circular",
+    "multivariate moving block residual bootstrap.",
+    "Residual vectors are resampled jointly.",
+    "Block length follows the n^(1/3) rule unless specified.",
+    "Bootstrap intervals are percentile-based.",
     
     paste0(
       "GFEVD bootstrap replications: ",

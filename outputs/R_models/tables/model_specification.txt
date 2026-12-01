@@ -26,8 +26,11 @@ Confidence level: 0.95
 Bootstrap:
 IRF bootstrap replications: 500
 IRF confidence level: 0.95
-IRF confidence intervals use a common-vector
-Rademacher wild residual bootstrap.
+IRF confidence intervals use circular
+multivariate moving block residual bootstrap.
+Residual vectors are resampled jointly.
+Block length follows the n^(1/3) rule unless specified.
+Bootstrap intervals are percentile-based.
 GFEVD bootstrap replications: 500
 GFEVD confidence level: 0.95
 GFEVD confidence intervals use circular

@@ -11,7 +11,7 @@
 #   - Tests: trace and maximum eigenvalue
 #
 # Run from the project root (the folder containing outputs/):
-#   Rscript johansen_case_ii.R
+#   Rscript johansen.R
 #
 # Required package:
 #   install.packages("urca")
