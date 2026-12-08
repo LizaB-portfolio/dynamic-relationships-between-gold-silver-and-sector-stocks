@@ -136,6 +136,7 @@ relationships under different market conditions.
 
   7                       01.01.2023--26.05.2026   Subsequent recovery
                                                    period
+ 
   ------------------------------------------------------------------------
 
 The boundaries were primarily selected using visual analysis of price
@@ -247,7 +248,8 @@ expressed in percentage points.
   group                                                    
 
   Energy ---         0.0157%         1.7958      −22.4172%       13.2988%
-  mixed group                                              
+  mixed group 
+
   -----------------------------------------------------------------------
 
 Silver has the highest standard deviation among the two precious metals
@@ -300,6 +302,7 @@ calculations use the synchronized observations within each group.
                                          Estate 0.125;    Estate 0.115;
                                          Telecom 0.078;   Telecom 0.099;
                                          Energy 0.077     Energy 0.112
+
   ------------------------------------------------------------------------
 
 The correlation matrices indicate a consistent positive relationship
@@ -417,6 +420,7 @@ The final model set consists of:
                                                      restricted constant
                                                      in the cointegration
                                                      relation
+ 
   ------------------------------------------------------------------------
 
 Lag orders and cointegration specifications were compared across
@@ -601,7 +605,8 @@ These are maxima within each system, not averages across sectors.
                 (Materials)    (Materials →   (Utilities) (Utilities →        Estate)   (Information
                                     Silver)                      Gold)                  Technology →
                                                                                              Silver)
-  --------------------------------------------------------------------------------------------------
+
+  ----------------------------------------------------------------------------------------
 
 #### Interpretation by market regime
 
