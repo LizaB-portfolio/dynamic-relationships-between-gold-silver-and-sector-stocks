@@ -1,10 +1,10 @@
 # Gold, Silver and S&P 500 Sector Indices: Dynamic Relationships Across Market Regimes
 
 **A financial time-series econometrics project**\
-**Period:** 3 January 2012 -- 26 May 2026\
+**Period:** 3 January 2012 - 26 May 2026\
 **Assets:** Gold, Silver and 11 S&P 500 sector indices\
 **Tools:** Python, R, pandas, statsmodels, VAR, VECM, Johansen
-cointegration test, Bai--Perron structural-break test, GIRF, GFEVD
+cointegration test, Bai-Perron structural-break test, GIRF, GFEVD
 
 ## Project overview
 
@@ -45,10 +45,10 @@ workflow.
     reaches **11.40%**. In the defensive group, Consumer Staples shocks
     explain **14.73%** of gold's forecast error variance.
 -   The relationship between the two precious metals is much stronger
-    than most metal--sector relationships: across the estimated systems,
-    gold shocks explain approximately **22.43--37.14%** of silver's
+    than most metal-sector relationships: across the estimated systems,
+    gold shocks explain approximately **22.43-37.14%** of silver's
     forecast error variance, while silver shocks explain approximately
-    **13.84--32.64%** of gold's.
+    **13.84-32.64%** of gold's.
 -   The results do **not** establish gold or silver as universal hedges
     or safe havens. Gold is better viewed as a potential portfolio
     diversifier whose protection is regime- and sector-dependent;
@@ -89,22 +89,11 @@ characteristics of the sectors and the research objective; it is not a
 formal GICS classification of cyclicality.
 
   ------------------------------------------------------------------------
-  Group                 Sector indices              Variables in the model
-  --------------------- --------------------- ----------------------------
-  Cyclical              Consumer              6, including Gold and Silver
-                        Discretionary,        
-                        Financials,           
-                        Industrials,          
-                        Materials             
-
-  Defensive             Consumer Staples,     5, including Gold and Silver
-                        Health Care,          
-                        Utilities             
-
-  Mixed                 Information           6, including Gold and Silver
-                        Technology, Real      
-                        Estate, Telecom       
-                        Services, Energy      
+| Group | Sector indices | Variables in the model |
+| :--- | :--- | :--- |
+| **Cyclical** | Consumer Discretionary,<br>Financials,<br>Industrials,<br>Materials | 6, including Gold and Silver |
+| **Defensive** | Consumer Staples,<br>Health Care,<br>Utilities | 5, including Gold and Silver |
+| **Mixed** | Information Technology,<br>Real Estate,<br>Telecom Services,<br>Energy | 6, including Gold and Silver |
   ------------------------------------------------------------------------
 
 The groups are synchronized independently. Therefore, their first
