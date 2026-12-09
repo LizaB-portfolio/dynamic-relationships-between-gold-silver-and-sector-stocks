@@ -105,6 +105,7 @@ formal GICS classification of cyclicality.
                         Technology, Real      
                         Estate, Telecom       
                         Services, Energy      
+ 
   ------------------------------------------------------------------------
 
 The groups are synchronized independently. Therefore, their first
