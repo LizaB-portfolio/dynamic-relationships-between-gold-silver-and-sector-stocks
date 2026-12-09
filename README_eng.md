@@ -105,8 +105,8 @@ formal GICS classification of cyclicality.
                         Technology, Real      
                         Estate, Telecom       
                         Services, Energy      
- 
-  ------------------------------------------------------------------------
+
+------------------------------------------------------------------------
 
 The groups are synchronized independently. Therefore, their first
 observation dates and sample sizes can differ. The relevant requirement
@@ -175,7 +175,9 @@ The workflow is split between Python and R.
 5.  Calculates daily log returns as the first difference of log prices,
     multiplied by 100:
 
-\[ r_t = 100 `\times `{=tex}(`\ln `{=tex}P_t - `\ln `{=tex}P\_{t-1}) \]
+\[
+r_t = 100 \cdot (\ln P_t - \ln P_{t-1}),
+\]
 
 6.  Creates period-specific datasets for both log-price levels and log
     returns.
