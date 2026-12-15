@@ -213,6 +213,8 @@ R-скрипт `bai-perron.R` применяет процедуру множес
 
 ![Пример структурных сдвигов второго момента по Бай — Перрону](outputs/bai-perron/results/figures/second_moment_breaks/Cons_discr_second_moment_breaks.png)
 
+![Пример структурных сдвигов второго момента по Бай — Перрону](outputs/bai-perron/results/figures/second_moment_breaks/Gold_second_moment_breaks.png)
+
 Подробные даты, статистики сегментов и таблицы BIC сохранены в `outputs/bai-perron/results/tables/`.
 
 ### 5. Тест коинтеграции Йохансена
